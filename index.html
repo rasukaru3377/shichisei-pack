@@ -453,6 +453,26 @@ body{background-image:none!important;color:var(--cream)}
 .slot.open.h-sx .aura{inset:-24px -22px!important;border-radius:22px!important;filter:blur(13px)!important;transform:none!important;
  background:conic-gradient(from var(--ang),#ff8fb8,#ffc27a,#fff08a,#9ff5a8,#8fe3ff,#a8a6ff,#e79bff,#ff8fb8)!important;animation:spin 3s linear infinite!important}
 .slot.charge.h-sx .aura{inset:-18px!important;border-radius:22px!important}
+
+/* ===== v6: rainbow animation ===== */
+.card .holo{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;opacity:.55;
+ background:linear-gradient(110deg,transparent 28%,rgba(255,110,170,.55) 36%,rgba(255,210,110,.55) 42%,rgba(140,240,170,.55) 48%,rgba(110,190,255,.55) 54%,rgba(190,140,255,.55) 60%,transparent 68%);background-size:260% 100%;animation:holo 3.6s ease-in-out infinite}
+@keyframes holo{0%{background-position:160% 0}70%,100%{background-position:-60% 0}}
+.card .stars{position:absolute;inset:0;z-index:6;pointer-events:none}
+.card .stars i{position:absolute;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 3px #fff);opacity:0;animation:star 4.2s ease-in-out infinite}
+.card .stars i:nth-child(1){left:18%;top:22%;animation-delay:0s}
+.card .stars i:nth-child(2){left:74%;top:14%;animation-delay:0.7s}
+.card .stars i:nth-child(3){left:30%;top:60%;animation-delay:1.4s}
+.card .stars i:nth-child(4){left:82%;top:52%;animation-delay:2.1s}
+.card .stars i:nth-child(5){left:55%;top:84%;animation-delay:2.8s}
+.card .stars i:nth-child(6){left:14%;top:88%;animation-delay:3.5s}
+
+@keyframes star{0%,100%{opacity:0;transform:scale(.2) rotate(0)}8%{opacity:1;transform:scale(1) rotate(45deg)}18%{opacity:0;transform:scale(.3) rotate(90deg)}}
+.card.t-x{animation:rbglow 2.6s ease-in-out infinite,rbhue 6s linear infinite!important}
+@keyframes rbhue{0%,100%{filter:saturate(1)}50%{filter:saturate(1.18) brightness(1.04)}}
+@media(prefers-reduced-motion:reduce){.card .holo,.card .stars i{animation:none!important}}
+
+.card .stars i{width:15%!important;margin:-7.5% 0 0 -7.5%!important;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px rgba(255,220,250,.9))!important}
 </style>
 </head>
 <body>
@@ -1184,7 +1204,7 @@ const rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/
 const pickFrom=a=>a[Math.floor(rnd()*a.length)];
 const REG={"liyue": {"n": "璃月", "c": ["雲菫", "鍾離", "凝光", "藍硯", "閑雲", "魈", "北斗", "刻晴", "嘉明", "辛炎", "煙緋", "胡桃", "香菱", "夜蘭", "行秋", "七七", "申鶴", "重雲", "甘雨", "白朮", "ヨォーヨ", "若陀龍王", "ヒルチャール·岩兜の王", "純水精霊·ローデシア", "迷える霊覚の修験者", "黒蛇騎士・砕岩の斧", "黒蛇騎士・斬風の剣"], "a": ["黄金屋", "望舒旅館", "群玉閣", "璃月港口", "劉蘇", "田饒舌", "常九", "立本", "卯師匠", "旭東", "往昔に祀瓏有り、霊錦の誠を歆ける", "岩と契約", "磐岩の誓約", "万戸の竈", "和璞鳶", "千岩長槍", "白纓槍", "若水", "千岩牢固", "将帥の兜", "来歆の余響", "流明石の触媒"]}, "inazuma": {"n": "稲妻", "c": ["綺良々", "ゴロー", "荒瀧一斗", "鹿野院平蔵", "早柚", "楓原万葉", "久岐忍", "八重神子", "雷電将軍", "九条裟羅", "トーマ", "宵宮", "神里綾人", "珊瑚宮心海", "神里綾華", "夢見月瑞希", "千織", "放浪者", "黄金王獣", "雷音権現", "無相の水", "千年真珠の海駿", "魔偶剣鬼", "「淑女」", "ファデュイ·ミラーメイデン"], "a": ["セイライ島", "鎮守の森", "珊瑚宮", "鳴神大社", "天守閣", "太郎丸", "弥生七月", "花散里", "鯨井坊や", "雷と永遠", "神宝遷宮祝詞", "草薙の稲光", "不滅の月華", "海染硨磲", "海祇の冠", "追憶のしめ縄", "無常の面", "絶縁の旗印", "華飾の兜", "辰砂往生録", "赤羽団扇", "荒瀧第一", "神籬之御蔭"]}, "sumeru": {"n": "スメール", "c": ["カーヴェ", "アルハイゼン", "ナヒーダ", "ティナリ", "コレイ", "ファルザン", "セトス", "ドリー", "セノ", "ディシア", "ニィロウ", "キャンディス", "レイラ", "聖骸牙獣", "エルマイト旅団・フローラルリングダンサー", "アペプのオアシス守護者", "エルマイト旅団·サンドロアマスター", "聖骸トビヘビ", "聖骸サソリ", "聖骸ツノワニ"], "a": ["スメールシティ", "ヴァナラーナ", "ガンダルヴァー村", "キングデシェレトの霊廟", "ドニアザード", "セタレ", "ラナ", "草と知恵", "プシュパの歌", "「砂中の遺事」", "エルマイト旅団のティータイム", "シューニャター花", "萃光の裁葉", "森林のレガリア", "葦海の標", "王の近侍", "千夜に浮かぶ夢", "トゥライトゥーラの記憶", "満悦の実", "深林の記憶", "月桂の宝冠", "楽園の絶花", "紫晶の花冠", "金メッキの夢", "砂王の投影", "花海甘露の光"]}, "fontaine": {"n": "フォンテーヌ", "c": ["リネット", "クロリンデ", "シュヴルーズ", "リネ", "フリーナ", "ヌヴィレット", "フレミネ", "リオセスリ", "シャルロット", "ナヴィア", "エミリエ", "アルレッキーノ", "エスコフィエ", "実験用フィールド生成装置", "鉄甲熔炎帝王", "水形タルパ", "呑星の鯨"], "a": ["メロピデ要塞", "エピクレシス歌劇場", "中央実験室跡地", "シルヴァとマルシラック", "白手袋と漁師", "水と正義", "水仙十字大冒険", "赦免の宣告", "裁定の時", "静水流転の輝き", "正義の報酬", "凛流の監視者", "久遠流転の大典", "黄金の劇団", "黄金の劇団の褒賞", "ファントムハンター", "老兵の容貌", "水仙の夢", "諧律奇想の断章", "遂げられなかった想い"]}};
 const PACKS=[['all','通常パック'],['liyue','璃月パック'],['inazuma','稲妻パック'],['sumeru','スメールパック'],['fontaine','フォンテーヌパック']];
-const BOOST=4;const PACKN=10;const TEST_TOP=true;
+const BOOST=4;const PACKN=10;const TEST_TOP=false;
 const ALLKEYS=[...CH.flatMap((_,i)=>['c'+i+'n','c'+i+'s','c'+i+'g','c'+i+'x']),...AC.flatMap((_,i)=>['a'+i+'n','a'+i+'s'])];
 
 const KEY='tcg-pack-v2';
@@ -1869,7 +1889,7 @@ function snd(kind){if(!S.snd)return;try{AC2=AC2||new (window.AudioContext||windo
   if(kind==='ach'){note(880,0,.12);note(1175,.1,.25)}}catch(e){}}
 
 const cardOf=k=>{const t=k[0],v=k[k.length-1],i=+k.slice(1,-1);return t==='c'?{t,v,i,n:CH[i][0],g:CH[i][1]}:{t,v,i,n:AC[i][0],g:AC[i][1]}};
-function cardHTML(k,big,eager){const c=cardOf(k),src=IMG[imgKey(c.t,c.n)]||remote(c.n),tv=' foil t-'+c.v,ring='<span class="frm"></span><span class="fin"><i></i></span>';
+function cardHTML(k,big,eager){const c=cardOf(k),src=IMG[imgKey(c.t,c.n)]||remote(c.n),tv=' foil t-'+c.v,ring='<span class="frm"></span><span class="fin"><i></i></span>'+(c.v==='x'?'<span class="holo"></span><span class="stars"><i></i><i></i><i></i><i></i><i></i><i></i></span>':'');
   const art=src?`<img class="artimg" src="${esc(src)}" alt="" loading="${eager?'eager':'lazy'}" decoding="${eager?'sync':'async'}" onerror="this.parentNode.classList.remove('art');this.remove()">`:'';
   if(c.t==='c'){const e=EL[c.g];return`<div class="card chr${src?' art':''}${tv}${big?' big':''}" style="--ec:${e[1]}"><div class="cap"><span>キャラ</span><span>${e[0]}</span></div>${svg(c.g)}${art}<span class="glit"></span>${ring}<div class="nmb">${esc(c.n)}</div></div>`}
   const a=CAT[c.g];return`<div class="card act${src?' art':''}${tv}${big?' big':''}" style="--ec:${a[1]}"><div class="cap"><span>アクション</span><span>${a[0]}</span></div>${svg(c.g)}${art}<span class="glit"></span>${ring}<div class="nmb">${esc(c.n)}</div></div>`}
