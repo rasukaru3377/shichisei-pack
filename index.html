@@ -397,6 +397,27 @@ body{background-image:none!important;color:var(--cream)}
 
 .pack.loadwait{animation:lwait .9s ease-in-out infinite}
 @keyframes lwait{0%,100%{transform:translateY(-4px) rotate(-1deg) scale(1)}50%{transform:translateY(-8px) rotate(1deg) scale(1.03)}}
+
+/* ===== v4: tear, 10 cards ===== */
+.five{grid-template-columns:repeat(5,minmax(0,1fr))!important;width:min(860px,100%)!important}
+.five .slot{grid-column:auto!important}
+@media(max-width:640px){.five{gap:6px!important}.newb{font-size:8px!important;padding:0 4px!important;top:-6px!important}}
+.tear{position:relative;width:min(240px,58vw);margin:6px auto 0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.tear img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+.tear .tt{position:absolute;left:0;top:0;clip-path:inset(0 0 87% 0);transition:transform .6s cubic-bezier(.3,.6,.4,1),opacity .6s}
+.tear .tb{clip-path:inset(13% 0 0 0);transition:transform .55s cubic-bezier(.5,0,.6,1) .25s,opacity .45s .35s}
+.tear .cutl{position:absolute;left:4%;right:4%;top:13%;height:0;border-top:2px dashed rgba(255,248,225,.9);filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+.tear .cutp{position:absolute;left:4%;top:calc(13% - 2px);height:4px;width:0;max-width:92%;border-radius:2px;background:linear-gradient(90deg,#fff6d8,#ffd77a);box-shadow:0 0 10px 2px rgba(255,220,130,.9)}
+.tear .cuth{position:absolute;top:calc(13% - 13px);left:4%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff,rgba(255,240,200,.6) 45%,transparent 70%);animation:cuth 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes cuth{0%{left:4%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(96% - 26px);opacity:0}}
+.tear.auto .cutp{width:92%!important;transition:width .35s ease-in}
+.tear.cut .cuth,.tear.cut .cutl{display:none}
+.tear.cut .tt{transform:translate(38%,-120%) rotate(18deg);opacity:0}
+.tear.cut .tb{transform:translateY(55%);opacity:0}
+.tear.cut .cutp{opacity:0;transition:opacity .3s}
+.tear.godt img{filter:drop-shadow(0 0 22px rgba(255,215,120,.95)) drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+.ent .big.zoomable,#tilt.zoomable{cursor:zoom-in}
+@media(prefers-reduced-motion:reduce){.tear .cuth{animation:none}}
 </style>
 </head>
 <body>
@@ -421,7 +442,6 @@ body{background-image:none!important;color:var(--cream)}
 
 <main class="view" id="v-zukan" hidden>
   <div class="zhd"><div class="search"><input type="search" id="q" placeholder="集めたカードを検索" aria-label="カードを検索"></div></div>
-  <div class="uprow"><label class="chip upl">カード画像をまとめて登録<input type="file" id="bulk" accept="image/*" multiple></label><span id="imgsum"></span></div>
   <div class="stats" id="zstats"></div>
   <div class="chips" id="zt" role="group" aria-label="種類"></div>
   <div class="chips" id="zv" role="group" aria-label="表示"></div>
@@ -1129,7 +1149,7 @@ const rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/
 const pickFrom=a=>a[Math.floor(rnd()*a.length)];
 const REG={"liyue": {"n": "璃月", "c": ["雲菫", "鍾離", "凝光", "藍硯", "閑雲", "魈", "北斗", "刻晴", "嘉明", "辛炎", "煙緋", "胡桃", "香菱", "夜蘭", "行秋", "七七", "申鶴", "重雲", "甘雨", "白朮", "ヨォーヨ", "若陀龍王", "ヒルチャール·岩兜の王", "純水精霊·ローデシア", "迷える霊覚の修験者", "黒蛇騎士・砕岩の斧", "黒蛇騎士・斬風の剣"], "a": ["黄金屋", "望舒旅館", "群玉閣", "璃月港口", "劉蘇", "田饒舌", "常九", "立本", "卯師匠", "旭東", "往昔に祀瓏有り、霊錦の誠を歆ける", "岩と契約", "磐岩の誓約", "万戸の竈", "和璞鳶", "千岩長槍", "白纓槍", "若水", "千岩牢固", "将帥の兜", "来歆の余響", "流明石の触媒"]}, "inazuma": {"n": "稲妻", "c": ["綺良々", "ゴロー", "荒瀧一斗", "鹿野院平蔵", "早柚", "楓原万葉", "久岐忍", "八重神子", "雷電将軍", "九条裟羅", "トーマ", "宵宮", "神里綾人", "珊瑚宮心海", "神里綾華", "夢見月瑞希", "千織", "放浪者", "黄金王獣", "雷音権現", "無相の水", "千年真珠の海駿", "魔偶剣鬼", "「淑女」", "ファデュイ·ミラーメイデン"], "a": ["セイライ島", "鎮守の森", "珊瑚宮", "鳴神大社", "天守閣", "太郎丸", "弥生七月", "花散里", "鯨井坊や", "雷と永遠", "神宝遷宮祝詞", "草薙の稲光", "不滅の月華", "海染硨磲", "海祇の冠", "追憶のしめ縄", "無常の面", "絶縁の旗印", "華飾の兜", "辰砂往生録", "赤羽団扇", "荒瀧第一", "神籬之御蔭"]}, "sumeru": {"n": "スメール", "c": ["カーヴェ", "アルハイゼン", "ナヒーダ", "ティナリ", "コレイ", "ファルザン", "セトス", "ドリー", "セノ", "ディシア", "ニィロウ", "キャンディス", "レイラ", "聖骸牙獣", "エルマイト旅団・フローラルリングダンサー", "アペプのオアシス守護者", "エルマイト旅団·サンドロアマスター", "聖骸トビヘビ", "聖骸サソリ", "聖骸ツノワニ"], "a": ["スメールシティ", "ヴァナラーナ", "ガンダルヴァー村", "キングデシェレトの霊廟", "ドニアザード", "セタレ", "ラナ", "草と知恵", "プシュパの歌", "「砂中の遺事」", "エルマイト旅団のティータイム", "シューニャター花", "萃光の裁葉", "森林のレガリア", "葦海の標", "王の近侍", "千夜に浮かぶ夢", "トゥライトゥーラの記憶", "満悦の実", "深林の記憶", "月桂の宝冠", "楽園の絶花", "紫晶の花冠", "金メッキの夢", "砂王の投影", "花海甘露の光"]}, "fontaine": {"n": "フォンテーヌ", "c": ["リネット", "クロリンデ", "シュヴルーズ", "リネ", "フリーナ", "ヌヴィレット", "フレミネ", "リオセスリ", "シャルロット", "ナヴィア", "エミリエ", "アルレッキーノ", "エスコフィエ", "実験用フィールド生成装置", "鉄甲熔炎帝王", "水形タルパ", "呑星の鯨"], "a": ["メロピデ要塞", "エピクレシス歌劇場", "中央実験室跡地", "シルヴァとマルシラック", "白手袋と漁師", "水と正義", "水仙十字大冒険", "赦免の宣告", "裁定の時", "静水流転の輝き", "正義の報酬", "凛流の監視者", "久遠流転の大典", "黄金の劇団", "黄金の劇団の褒賞", "ファントムハンター", "老兵の容貌", "水仙の夢", "諧律奇想の断章", "遂げられなかった想い"]}};
 const PACKS=[['all','通常パック'],['liyue','璃月パック'],['inazuma','稲妻パック'],['sumeru','スメールパック'],['fontaine','フォンテーヌパック']];
-const BOOST=4;
+const BOOST=4;const PACKN=10;const TEST_TOP=true;
 const ALLKEYS=[...CH.flatMap((_,i)=>['c'+i+'n','c'+i+'s','c'+i+'g','c'+i+'x']),...AC.flatMap((_,i)=>['a'+i+'n','a'+i+'s'])];
 
 const KEY='tcg-pack-v2';
@@ -1830,9 +1850,10 @@ function rollSlot(el,preferNew,forceTop){const R=RATE;let r=rnd();
   if(forceTop)return r<R.cx/(R.cg+R.cx)?pick('c','x',el,preferNew):pick('c','g',el,preferNew);
   const seq=[['a','n',R.an],['c','n',R.cn],['a','s',R.as],['c','s',R.cs],['c','g',R.cg],['c','x',R.cx]];
   for(const[t,v,w]of seq){if(r<w)return pick(t,v,el,preferNew);r-=w}return pick('a','n',el,preferNew)}
-function rollPack(el,preferNew){if(rnd()<RATE.god)return{god:true,cards:Array.from({length:5},()=>pick('c','x',el,preferNew))};
-  const cards=Array.from({length:5},()=>rollSlot(el,preferNew,false));
-  if((S.pity||0)>=RATE.pity-1&&!cards.some(k=>['sg','sx'].includes(tier(k))))cards[4]=rollSlot(el,preferNew,true);
+function rollPack(el,preferNew){if(rnd()<RATE.god)return{god:true,cards:Array.from({length:PACKN},()=>pick('c','x',el,preferNew))};
+  const cards=Array.from({length:PACKN},()=>rollSlot(el,preferNew,false));
+  if((S.pity||0)>=RATE.pity-1&&!cards.some(k=>['sg','sx'].includes(tier(k))))cards[PACKN-1]=rollSlot(el,preferNew,true);
+  if(TEST_TOP&&!cards.some(k=>tier(k)==='sx'))cards[Math.floor(rnd()*PACKN)]=pick('c','x',el,preferNew);
   return{god:false,cards}}
 function apply(res){const news=res.cards.map(k=>{const n=!S.own[k];S.own[k]=(S.own[k]||0)+1;
     return n});
@@ -1888,19 +1909,27 @@ function loadImg(src){if(!IMGP[src])IMGP[src]=new Promise(r=>{const i=new Image(
 function preload(keys,ms){const ps=keys.map(k=>{const c=cardOf(k),src=IMG[imgKey(c.t,c.n)]||remote(c.n);return src?loadImg(src):true});return Promise.race([Promise.all(ps),wait(ms)])}
 function doOpen(preferNew,inDlg){if(busy)return;busy=true;const el=S.pack==='all'?null:S.pack;
   const res=rollPack(el,preferNew),news=apply(res);if(preferNew)S.tUsed++;save();checkAch();save();
-  const pre=preload(res.cards,6000);
-  if(inDlg){const ag=$('again');if(ag){ag.disabled=true;ag.textContent='読み込み中…'}
-    Promise.all([pre,wait(250)]).then(()=>{snd('tear');showFive(res,news);$('dlg').scrollTop=0;busy=false;renderGacha()});return}
-  const pa=$('packart');snd('tear');pa.classList.add('shake');if(res.god)pa.classList.add('godp');
-  const t=setTimeout(()=>pa.classList.add('loadwait'),res.god?900:450);
-  Promise.all([pre,wait(res.god?900:450)]).then(()=>{clearTimeout(t);pa.classList.remove('shake','godp','loadwait');showFive(res,news);busy=false;renderGacha()})}
+  const pre=preload(res.cards,6000);showTear(res,news,pre)}
+function showTear(res,news,pre){const src=packSrc(S.pack);
+  $('dlgc').innerHTML=`<p class="rhint">パックの上の線を指でなぞって開けよう（タップでもOK）</p>
+   <div class="tear${res.god?' godt':''}" id="tear"><img class="tb" src="${src}" alt=""><img class="tt" src="${src}" alt=""><span class="cutl"></span><span class="cutp" id="cutp"></span><span class="cuth" aria-hidden="true"></span></div>`;
+  $('dlgdock').innerHTML='';$('dlg').hidden=false;document.body.style.overflow='hidden';$('dlgc').onclick=null;$('dlg').scrollTop=0;
+  const t=$('tear'),cp=$('cutp');let x0=null,maxp=0,done=false,moved=false;
+  const finishTear=()=>{if(done)return;done=true;cp.style.width='100%';t.classList.add('cut');snd('tear');
+    Promise.all([pre,wait(650)]).then(()=>{busy=false;showFive(res,news);renderGacha()})};
+  const auto=()=>{if(done)return;t.classList.add('auto');setTimeout(finishTear,380)};
+  t.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;try{t.setPointerCapture(e.pointerId)}catch(_){}});
+  t.addEventListener('pointermove',e=>{if(x0===null||done)return;const w=t.getBoundingClientRect().width,pr=Math.min(1,Math.abs(e.clientX-x0)/(w*.7));if(pr>.05)moved=true;maxp=Math.max(maxp,pr);cp.style.width=(maxp*100)+'%';if(maxp>=1)finishTear()});
+  t.addEventListener('pointerup',()=>{if(done)return;if(!moved)auto();else if(maxp>.45)finishTear();x0=null});
+  t.addEventListener('pointercancel',()=>{x0=null});
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auto()}});t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label','パックを開ける');t.focus()}
 function showFive(res,news){const quick=false;
   $('dlgc').innerHTML=`${res.god?'<p class="godban">GOD PACK!!</p>':''}<p class="rhint" id="rh">${quick?'開封結果':'カードを押してめくろう（光っているのはレアの合図）'}</p>
    <div class="five">${res.cards.map((k,i)=>`<button type="button" class="slot h-${tier(k)}${quick?' open':''}" data-i="${i}" aria-label="${quick?esc(cardOf(k).n):(i+1)+'枚目をめくる'}"><span class="aura"></span>${news[i]?'<span class="newb">NEW</span>':''}<div class="flip"><div class="face">${backHTML()}</div><div class="face fr">${cardHTML(k,false,true)}</div></div></button>`).join('')}</div>
    <p class="res-meta" id="rmeta"></p>`;
   $('dlgdock').innerHTML=quick?doneBtns():`<button type="button" class="main" id="flipall">全部めくる</button>`;
   $('dlg').hidden=false;document.body.style.overflow='hidden';
-  if(res.god)snd('god');else if(quick)snd(tier(res.cards[4]));
+  if(res.god)snd('god');else if(quick)snd(tier(res.cards[PACKN-1]));
   if(quick)finish(res,news);
   const done=()=>{if(allOpen()&&!res.fin){res.fin=1;finish(res,news)}};
   $('dlgc').onclick=e=>{const s=e.target.closest('.slot');if(!s||s.classList.contains('charge'))return;if(s.classList.contains('open')){zoom(res.cards[+s.dataset.i]);return}flipSlot(s,res,done)};
@@ -1912,14 +1941,14 @@ function flipSlot(s,res,cb){const k=res.cards[+s.dataset.i],t=tier(k),gold=t==='
     cb&&cb()};
   if(gold&&!RM.matches){s.classList.add('charge');snd('c');setTimeout(reveal,700)}else reveal()}
 function finish(res,news){const n=news.filter(Boolean).length,gain=res.cards.reduce((a,k,i)=>a+(news[i]?0:({n:1,c:2,sa:5,sc:5})[tier(k)]),0)+2;
-  $('rmeta').textContent=`新しいカード ${n}枚`;$('rh').textContent=res.god?'5枚すべて金・銀箔押し！　カードを押すと大きく見られます':'カードを押すと大きく見られます';if(0)$('rh').textContent=res.god?'5枚すべてメッキのキャラカード！':'開封結果';
+  $('rmeta').textContent=`新しいカード ${n}枚`;$('rh').textContent=res.god?'全部金・銀箔押し！　カードを押すと大きく見られます':'カードを押すと大きく見られます';if(0)$('rh').textContent=res.god?'5枚すべてメッキのキャラカード！':'開封結果';
   $('dlgdock').innerHTML=doneBtns();$('again').focus()}
 const doneBtns=()=>`<button type="button" class="main" id="again">もう1パック</button><button type="button" class="sub" id="tozukan">図鑑を見る</button>`;
 $('dlgdock').addEventListener('click',e=>{if(e.target.closest('#again')){doOpen(false,true)}if(e.target.closest('#tozukan')){closeDlg();go('zukan')}});
 function zoom(k){const o=cardOf(k),c=S.own[k]||0;$('zc').innerHTML=`<div class="big" id="ztilt">${cardHTML(k,true)}</div><div class="minfo"><h2>${esc(o.n)}</h2><p>${o.t==='c'?'キャラカード・'+EL[o.g][0]+'元素':'アクションカード・'+CAT[o.g][0]}・${VN[o.v]}</p><p>所持 ${c}枚</p></div>`;
   $('zoom').hidden=false;$('zx').focus()}
 function unzoom(){$('zoom').hidden=true}
-function closeDlg(){$('dlg').hidden=true;document.body.style.overflow='';$('dlgc').onclick=null}
+function closeDlg(){busy=false;$('dlg').hidden=true;document.body.style.overflow='';$('dlgc').onclick=null}
 $('dlgx').addEventListener('click',closeDlg);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('zoom').hidden){unzoom();return}if(!$('dlg').hidden)closeDlg()});
 $('zx').addEventListener('click',unzoom);$('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))unzoom()});
@@ -1927,7 +1956,7 @@ $('open1').addEventListener('click',()=>doOpen(false));
 $('packbtn').addEventListener('click',()=>doOpen(false));
 
 let Z={t:'c',v:'all',f:'all',show:'own',q:''};
-function renderZukan(){$('imgsum').textContent=`画像 ${imgCount()} / ${CH.length+AC.length}枚。自分の画像に差し替えたいときは、ファイル名をカード名にした画像をまとめて選ぶか、カードを押して1枚ずつ登録できます（このブラウザにだけ保存）。`;
+function renderZukan(){
   const st=[['キャラ ノーマル',ownAll('c','n'),CH.length],['キャラ ラメ加工',ownAll('c','s'),CH.length],['キャラ 銀箔押し',ownAll('c','g'),CH.length],['キャラ 金・銀箔押し',ownAll('c','x'),CH.length],['アクション ノーマル',ownAll('a','n'),AC.length],['アクション ラメ加工',ownAll('a','s'),AC.length],['合計',uniq(),ALLKEYS.length]];
   $('zstats').innerHTML=st.map(([n,a,b])=>`<div class="st"><span>${n}</span><b>${a}</b> / ${b}<i><u style="width:${(a/b*100).toFixed(1)}%"></u></i></div>`).join('');
   const chip=(id,l,on)=>`<button type="button" class="chip" data-k="${id}" aria-pressed="${on}">${l}</button>`;
@@ -1945,16 +1974,13 @@ $('q').addEventListener('input',()=>{Z.q=$('q').value;renderZukan()});
 $('zgrid').addEventListener('click',e=>{const b=e.target.closest('.ent');if(b)openEntry(b.dataset.k)});
 function openEntry(k){const c=S.own[k]||0,o=cardOf(k);
   const vs2=o.t==='c'?['n','s','g','x']:['n','s'];
-  $('dlgc').innerHTML=`<div class="modal"><div class="big" id="tilt">${c?cardHTML(k,true):backHTML()}</div><div class="minfo"><h2>${c?esc(o.n):'？？？'}</h2><p>${o.t==='c'?'キャラカード・'+EL[o.g][0]+'元素':'アクションカード・'+CAT[o.g][0]}（${VN[k[k.length-1]]}）</p><p>持っている枚数：${c}枚 ／ ${k.endsWith('s')?'ノーマル':'メッキ'}版：${S.own[other]||0}枚</p></div>
+  $('dlgc').innerHTML=`<div class="modal"><div class="big" id="tilt">${c?cardHTML(k,true):backHTML()}</div><div class="minfo"><h2>${c?esc(o.n):'？？？'}</h2><p>${o.t==='c'?'キャラカード・'+EL[o.g][0]+'元素':'アクションカード・'+CAT[o.g][0]}（${VN[k[k.length-1]]}）</p><p>${vs2.map(v=>VN[v]+' '+(S.own[k.slice(0,-1)+v]||0)+'枚').join('　')}</p></div>
    ${c?`<div class="mbtns"><label class="chip">${IMG[imgKey(o.t,o.n)]?'画像を変更':'画像を登録'}<input type="file" accept="image/&#42;" id="oneimg"></label>${IMG[imgKey(o.t,o.n)]?'<button type="button" class="chip" id="rmimg">画像を外す</button>':''}</div>`:''}</div>`;
   const oi=$('oneimg');if(oi)oi.onchange=async()=>{const f=oi.files[0];if(!f)return;try{const v=await shrink(f),key=imgKey(o.t,o.n);IMG[key]=v;await idbPut(key,v);toast(o.n+' の画像を登録しました');renderZukan();openEntry(k)}catch(e){toast('この画像は読み込めませんでした')}};
   const ri=$('rmimg');if(ri)ri.onclick=async()=>{const key=imgKey(o.t,o.n);delete IMG[key];await idbPut(key,null);renderZukan();openEntry(k)};
-  $('dlgdock').innerHTML='';$('dlg').hidden=false;document.body.style.overflow='hidden'}
+  $('dlgdock').innerHTML='';$('dlg').hidden=false;document.body.style.overflow='hidden';
+  if(c){const tl=$('tilt');tl.classList.add('zoomable');tl.onclick=()=>zoom(k)}}
 
-$('bulk').addEventListener('change',async()=>{const fs=[...$('bulk').files];if(!fs.length)return;let ok=0;const miss=[];toast('画像を読み込み中…');
-  for(const f of fs){const base=f.name.replace(/\.[^.]+$/,''),ks=NAMEMAP[norm(base)];if(!ks){miss.push(base);continue}
-    try{const v=await shrink(f);for(const k of ks){IMG[k]=v;await idbPut(k,v)}ok++}catch(e){miss.push(base)}}
-  $('bulk').value='';renderZukan();toast(`${ok}枚登録しました`+(miss.length?`（名前が一致しなかった：${miss.slice(0,3).join('、')}${miss.length>3?' ほか'+(miss.length-3)+'件':''}）`:''))});
 
 function renderAch(){const ok=ACH.filter(a=>S.ach[a.id]).length;
   $('ahd').innerHTML=`解除 <b>${ok}</b> / ${ACH.length}　連続 ${S.streak} 日`;
