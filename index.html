@@ -394,6 +394,9 @@ body{background-image:none!important;color:var(--cream)}
 .packinfo{background:rgba(22,19,30,.82);border:1px solid var(--line);border-radius:6px;padding:6px 12px;width:fit-content;color:var(--cream)!important}
 .slot.open.h-sg .aura,.slot.open.h-sx .aura{inset:-34px -30px!important;filter:blur(10px)!important;background:radial-gradient(closest-side,rgba(255,226,140,1) 55%,rgba(255,196,90,.6) 75%,transparent)!important}
 .slot.open.h-sx .aura{background:radial-gradient(closest-side,rgba(255,240,185,1) 50%,rgba(255,205,120,.65) 70%,rgba(200,220,255,.35) 85%,transparent)!important}
+
+.pack.loadwait{animation:lwait .9s ease-in-out infinite}
+@keyframes lwait{0%,100%{transform:translateY(-4px) rotate(-1deg) scale(1)}50%{transform:translateY(-8px) rotate(1deg) scale(1.03)}}
 </style>
 </head>
 <body>
@@ -1811,8 +1814,8 @@ function snd(kind){if(!S.snd)return;try{AC2=AC2||new (window.AudioContext||windo
   if(kind==='ach'){note(880,0,.12);note(1175,.1,.25)}}catch(e){}}
 
 const cardOf=k=>{const t=k[0],v=k[k.length-1],i=+k.slice(1,-1);return t==='c'?{t,v,i,n:CH[i][0],g:CH[i][1]}:{t,v,i,n:AC[i][0],g:AC[i][1]}};
-function cardHTML(k,big){const c=cardOf(k),src=IMG[imgKey(c.t,c.n)]||remote(c.n),tv=' foil t-'+c.v,ring='<span class="frm"></span><span class="fin"><i></i></span>';
-  const art=src?`<img class="artimg" src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('art');this.remove()">`:'';
+function cardHTML(k,big,eager){const c=cardOf(k),src=IMG[imgKey(c.t,c.n)]||remote(c.n),tv=' foil t-'+c.v,ring='<span class="frm"></span><span class="fin"><i></i></span>';
+  const art=src?`<img class="artimg" src="${esc(src)}" alt="" loading="${eager?'eager':'lazy'}" decoding="${eager?'sync':'async'}" onerror="this.parentNode.classList.remove('art');this.remove()">`:'';
   if(c.t==='c'){const e=EL[c.g];return`<div class="card chr${src?' art':''}${tv}${big?' big':''}" style="--ec:${e[1]}"><div class="cap"><span>キャラ</span><span>${e[0]}</span></div>${svg(c.g)}${art}<span class="glit"></span>${ring}<div class="nmb">${esc(c.n)}</div></div>`}
   const a=CAT[c.g];return`<div class="card act${src?' art':''}${tv}${big?' big':''}" style="--ec:${a[1]}"><div class="cap"><span>アクション</span><span>${a[0]}</span></div>${svg(c.g)}${art}<span class="glit"></span>${ring}<div class="nmb">${esc(c.n)}</div></div>`}
 const backHTML=()=>`<div class="card back">${svg('back')}</div>`;
@@ -1879,14 +1882,21 @@ $('packsel').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');
 $('rates').addEventListener('click',e=>{if(e.target.closest('#fxb')){S.fx=S.fx==='all'?'quick':'all';save();renderGacha()}});
 
 let busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const IMGP={};
+function loadImg(src){if(!IMGP[src])IMGP[src]=new Promise(r=>{const i=new Image();i.onload=()=>{(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>r(true))};i.onerror=()=>{delete IMGP[src];r(false)};i.src=src});return IMGP[src]}
+function preload(keys,ms){const ps=keys.map(k=>{const c=cardOf(k),src=IMG[imgKey(c.t,c.n)]||remote(c.n);return src?loadImg(src):true});return Promise.race([Promise.all(ps),wait(ms)])}
 function doOpen(preferNew,inDlg){if(busy)return;busy=true;const el=S.pack==='all'?null:S.pack;
   const res=rollPack(el,preferNew),news=apply(res);if(preferNew)S.tUsed++;save();checkAch();save();
-  if(inDlg){snd('tear');showFive(res,news);$('dlg').scrollTop=0;busy=false;renderGacha();return}
+  const pre=preload(res.cards,6000);
+  if(inDlg){const ag=$('again');if(ag){ag.disabled=true;ag.textContent='読み込み中…'}
+    Promise.all([pre,wait(250)]).then(()=>{snd('tear');showFive(res,news);$('dlg').scrollTop=0;busy=false;renderGacha()});return}
   const pa=$('packart');snd('tear');pa.classList.add('shake');if(res.god)pa.classList.add('godp');
-  setTimeout(()=>{pa.classList.remove('shake','godp');showFive(res,news);busy=false;renderGacha()},res.god?900:450)}
+  const t=setTimeout(()=>pa.classList.add('loadwait'),res.god?900:450);
+  Promise.all([pre,wait(res.god?900:450)]).then(()=>{clearTimeout(t);pa.classList.remove('shake','godp','loadwait');showFive(res,news);busy=false;renderGacha()})}
 function showFive(res,news){const quick=false;
   $('dlgc').innerHTML=`${res.god?'<p class="godban">GOD PACK!!</p>':''}<p class="rhint" id="rh">${quick?'開封結果':'カードを押してめくろう（光っているのはレアの合図）'}</p>
-   <div class="five">${res.cards.map((k,i)=>`<button type="button" class="slot h-${tier(k)}${quick?' open':''}" data-i="${i}" aria-label="${quick?esc(cardOf(k).n):(i+1)+'枚目をめくる'}"><span class="aura"></span>${news[i]?'<span class="newb">NEW</span>':''}<div class="flip"><div class="face">${backHTML()}</div><div class="face fr">${cardHTML(k)}</div></div></button>`).join('')}</div>
+   <div class="five">${res.cards.map((k,i)=>`<button type="button" class="slot h-${tier(k)}${quick?' open':''}" data-i="${i}" aria-label="${quick?esc(cardOf(k).n):(i+1)+'枚目をめくる'}"><span class="aura"></span>${news[i]?'<span class="newb">NEW</span>':''}<div class="flip"><div class="face">${backHTML()}</div><div class="face fr">${cardHTML(k,false,true)}</div></div></button>`).join('')}</div>
    <p class="res-meta" id="rmeta"></p>`;
   $('dlgdock').innerHTML=quick?doneBtns():`<button type="button" class="main" id="flipall">全部めくる</button>`;
   $('dlg').hidden=false;document.body.style.overflow='hidden';
