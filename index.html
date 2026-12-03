@@ -454,25 +454,7 @@ body{background-image:none!important;color:var(--cream)}
  background:conic-gradient(from var(--ang),#ff8fb8,#ffc27a,#fff08a,#9ff5a8,#8fe3ff,#a8a6ff,#e79bff,#ff8fb8)!important;animation:spin 3s linear infinite!important}
 .slot.charge.h-sx .aura{inset:-18px!important;border-radius:22px!important}
 
-/* ===== v6: rainbow animation ===== */
-.card .holo{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;opacity:.55;
- background:linear-gradient(110deg,transparent 28%,rgba(255,110,170,.55) 36%,rgba(255,210,110,.55) 42%,rgba(140,240,170,.55) 48%,rgba(110,190,255,.55) 54%,rgba(190,140,255,.55) 60%,transparent 68%);background-size:260% 100%;animation:holo 3.6s ease-in-out infinite}
-@keyframes holo{0%{background-position:160% 0}70%,100%{background-position:-60% 0}}
-.card .stars{position:absolute;inset:0;z-index:6;pointer-events:none}
-.card .stars i{position:absolute;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 3px #fff);opacity:0;animation:star 4.2s ease-in-out infinite}
-.card .stars i:nth-child(1){left:18%;top:22%;animation-delay:0s}
-.card .stars i:nth-child(2){left:74%;top:14%;animation-delay:0.7s}
-.card .stars i:nth-child(3){left:30%;top:60%;animation-delay:1.4s}
-.card .stars i:nth-child(4){left:82%;top:52%;animation-delay:2.1s}
-.card .stars i:nth-child(5){left:55%;top:84%;animation-delay:2.8s}
-.card .stars i:nth-child(6){left:14%;top:88%;animation-delay:3.5s}
 
-@keyframes star{0%,100%{opacity:0;transform:scale(.2) rotate(0)}8%{opacity:1;transform:scale(1) rotate(45deg)}18%{opacity:0;transform:scale(.3) rotate(90deg)}}
-.card.t-x{animation:rbglow 2.6s ease-in-out infinite,rbhue 6s linear infinite!important}
-@keyframes rbhue{0%,100%{filter:saturate(1)}50%{filter:saturate(1.18) brightness(1.04)}}
-@media(prefers-reduced-motion:reduce){.card .holo,.card .stars i{animation:none!important}}
-
-.card .stars i{width:15%!important;margin:-7.5% 0 0 -7.5%!important;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px rgba(255,220,250,.9))!important}
 </style>
 </head>
 <body>
@@ -1172,7 +1154,7 @@ const CH=DATA.c,AC=DATA.a;
 const EL={pyro:['炎','var(--pyro)'],hydro:['水','var(--hydro)'],anemo:['風','var(--anemo)'],electro:['雷','var(--electro)'],dendro:['草','var(--dendro)'],cryo:['氷','var(--cryo)'],geo:['岩','var(--geo)'],phys:['物理','var(--phys)']};
 const CAT={weapon:['武器','#6f7b8c'],artifact:['聖遺物','#a05cc8'],tech:['特技','#c0703a'],food:['料理','#e3872d'],ally:['仲間','#3e9e63'],item:['道具','#2f9aa8'],place:['場所','#8c6a3e'],secret:['秘伝','#c43c56'],reso:['元素共鳴','#4a74d4'],event:['イベント','#3f63b5'],talent:['天賦','#c79a2c']};
 const PACK_ELS=['pyro','hydro','anemo','electro','dendro','cryo','geo'];
-const RATE={an:.50,cn:.30,as:.10,cs:.05,cg:.03,cx:.02,god:.0005,pity:30};
+const RATE={an:.45,cn:.27,as:.13,cs:.08,cg:.045,cx:.025,god:.0005,pity:10};
 const VN={n:'ノーマル',s:'シルバー',g:'ゴールド',x:'レインボー'};
 const COST={ten:150,el:100,ticket:40};
 const PACKIMG=document.getElementById('packsrc').getAttribute('src');
@@ -1889,7 +1871,7 @@ function snd(kind){if(!S.snd)return;try{AC2=AC2||new (window.AudioContext||windo
   if(kind==='ach'){note(880,0,.12);note(1175,.1,.25)}}catch(e){}}
 
 const cardOf=k=>{const t=k[0],v=k[k.length-1],i=+k.slice(1,-1);return t==='c'?{t,v,i,n:CH[i][0],g:CH[i][1]}:{t,v,i,n:AC[i][0],g:AC[i][1]}};
-function cardHTML(k,big,eager){const c=cardOf(k),src=IMG[imgKey(c.t,c.n)]||remote(c.n),tv=' foil t-'+c.v,ring='<span class="frm"></span><span class="fin"><i></i></span>'+(c.v==='x'?'<span class="holo"></span><span class="stars"><i></i><i></i><i></i><i></i><i></i><i></i></span>':'');
+function cardHTML(k,big,eager){const c=cardOf(k),src=IMG[imgKey(c.t,c.n)]||remote(c.n),tv=' foil t-'+c.v,ring='<span class="frm"></span><span class="fin"><i></i></span>';
   const art=src?`<img class="artimg" src="${esc(src)}" alt="" loading="${eager?'eager':'lazy'}" decoding="${eager?'sync':'async'}" onerror="this.parentNode.classList.remove('art');this.remove()">`:'';
   if(c.t==='c'){const e=EL[c.g];return`<div class="card chr${src?' art':''}${tv}${big?' big':''}" style="--ec:${e[1]}"><div class="cap"><span>キャラ</span><span>${e[0]}</span></div>${svg(c.g)}${art}<span class="glit"></span>${ring}<div class="nmb">${esc(c.n)}</div></div>`}
   const a=CAT[c.g];return`<div class="card act${src?' art':''}${tv}${big?' big':''}" style="--ec:${a[1]}"><div class="cap"><span>アクション</span><span>${a[0]}</span></div>${svg(c.g)}${art}<span class="glit"></span>${ring}<div class="nmb">${esc(c.n)}</div></div>`}
@@ -1907,14 +1889,14 @@ function rollSlot(el,preferNew,forceTop){const R=RATE;let r=rnd();
   for(const[t,v,w]of seq){if(r<w)return pick(t,v,el,preferNew);r-=w}return pick('a','n',el,preferNew)}
 function rollPack(el,preferNew){if(rnd()<RATE.god)return{god:true,cards:Array.from({length:PACKN},()=>pick('c','x',el,preferNew))};
   const cards=Array.from({length:PACKN},()=>rollSlot(el,preferNew,false));
-  if((S.pity||0)>=RATE.pity-1&&!cards.some(k=>['sg','sx'].includes(tier(k))))cards[PACKN-1]=rollSlot(el,preferNew,true);
+  if((S.pity||0)>=RATE.pity-1&&!cards.some(k=>tier(k)==='sx'))cards[Math.floor(rnd()*PACKN)]=pick('c','x',el,preferNew);
   if(TEST_TOP&&!cards.some(k=>tier(k)==='sx'))cards[Math.floor(rnd()*PACKN)]=pick('c','x',el,preferNew);
   return{god:false,cards}}
 function apply(res){const news=res.cards.map(k=>{const n=!S.own[k];S.own[k]=(S.own[k]||0)+1;
     return n});
   S.packs++;if(res.god)S.gods++;
   res.cards.forEach(k=>{if(tier(k)==='sc')S.shinyC++;if(tier(k)==='sa')S.shinyA++;if(tier(k)==='sx')S.secrets=(S.secrets||0)+1});
-  S.pity=res.cards.some(k=>tier(k)==='sg'||tier(k)==='sx')?0:(S.pity||0)+1;
+  S.pity=res.cards.some(k=>tier(k)==='sx')?0:(S.pity||0)+1;
   const d=new Date(),today=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
   if(S.day!==today){const y=new Date(d);y.setDate(d.getDate()-1);const yd=`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;S.streak=S.day===yd?S.streak+1:1;S.day=today}
   return news}
@@ -1951,7 +1933,7 @@ function renderGacha(){if(!PACKS.some(x=>x[0]===S.pack))S.pack='all';const p=S.p
   $('packinfo').innerHTML=p==='all'?'すべてのカードが同じくらい出ます':`<b>${REG[p].n}</b>ゆかりのキャラ・敵・場所・仲間・装備が出やすいパック（それ以外のカードも出ます）`;
   const u=uniq();$('prog').innerHTML=`図鑑 <b>${u}</b> / ${ALLKEYS.length} <i><b style="width:${(u/ALLKEYS.length*100).toFixed(1)}%"></b></i> 開封 <b>${S.packs}</b> パック`;
   const left=Math.max(1,RATE.pity-(S.pity||0));const row=(cls,n,v)=>`<li><i class="gem ${cls}"></i><span>${n}</span><b>${v}</b></li>`;
-  $('rates').innerHTML=`<h3>封入率 <small>（5枚すべて同じ確率）</small></h3><ul>${row('g-n','アクション・ノーマル','50%')+row('g-c','キャラ・ノーマル','30%')+row('g-sa','アクション・シルバー','10%')+row('g-sc','キャラ・シルバー','5%')+row('g-sg','キャラ・ゴールド','3%')+row('g-sx','キャラ・レインボー','2%')}</ul><p class="pity">あと <b>${left}</b> パックでゴールド以上が確定</p>`;
+  $('rates').innerHTML=`<h3>封入率 <small>（10枚すべて同じ確率）</small></h3><ul>${row('g-n','アクション・ノーマル','45%')+row('g-c','キャラ・ノーマル','27%')+row('g-sa','アクション・シルバー','13%')+row('g-sc','キャラ・シルバー','8%')+row('g-sg','キャラ・ゴールド','4.5%')+row('g-sx','キャラ・レインボー','2.5%')}</ul><p class="pity">あと <b>${left}</b> パック（${left*PACKN}枚）以内にレインボー確定</p>`;
 }
 function renderPt(){}
 $('packsel').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b||busy)return;S.pack=b.dataset.pk;save();renderGacha()});
