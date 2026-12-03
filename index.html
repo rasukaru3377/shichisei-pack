@@ -1946,13 +1946,13 @@ function doOpen(preferNew,inDlg){if(busy)return;busy=true;const el=S.pack==='all
   const res=rollPack(el,preferNew),news=apply(res);if(preferNew)S.tUsed++;save();checkAch();save();
   const pre=preload(res.cards,6000);showTear(res,news,pre)}
 function showTear(res,news,pre){const src=packSrc(S.pack);
-  $('dlgc').innerHTML=`<p class="rhint">パックの上の線を指でなぞって開けよう（タップでもOK）</p>
+  $('dlgc').innerHTML=`<p class="rhint">パックの上の線をなぞるか、下のボタンで開けよう</p>
    <div class="tear${res.god?' godt':''}" id="tear"><img class="tb" src="${src}" alt=""><img class="tt" src="${src}" alt=""><span class="cutl"></span><span class="cutp" id="cutp"></span><span class="cuth" aria-hidden="true"></span></div>`;
-  $('dlgdock').innerHTML='';$('dlg').hidden=false;document.body.style.overflow='hidden';$('dlgc').onclick=null;$('dlg').scrollTop=0;
+  $('dlgdock').innerHTML='<button type="button" class="main" id="tearbtn">パックを剥く</button>';$('dlg').hidden=false;document.body.style.overflow='hidden';$('dlgc').onclick=null;$('dlg').scrollTop=0;
   const t=$('tear'),cp=$('cutp');let x0=null,maxp=0,done=false,moved=false;
-  const finishTear=()=>{if(done)return;done=true;cp.style.width='100%';t.classList.add('cut');snd('tear');
+  const finishTear=()=>{if(done)return;done=true;const tb=$('tearbtn');if(tb)tb.disabled=true;cp.style.width='100%';t.classList.add('cut');snd('tear');
     Promise.all([pre,wait(650)]).then(()=>{busy=false;showFive(res,news);renderGacha()})};
-  const auto=()=>{if(done)return;t.classList.add('auto');setTimeout(finishTear,380)};
+  const auto=()=>{if(done)return;t.classList.add('auto');setTimeout(finishTear,380)};$('tearbtn').onclick=auto;
   t.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;try{t.setPointerCapture(e.pointerId)}catch(_){}});
   t.addEventListener('pointermove',e=>{if(x0===null||done)return;const w=t.getBoundingClientRect().width,pr=Math.min(1,Math.abs(e.clientX-x0)/(w*.7));if(pr>.05)moved=true;maxp=Math.max(maxp,pr);cp.style.width=(maxp*100)+'%';if(maxp>=1)finishTear()});
   t.addEventListener('pointerup',()=>{if(done)return;if(!moved)auto();else if(maxp>.45)finishTear();x0=null});
