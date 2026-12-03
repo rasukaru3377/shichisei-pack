@@ -276,7 +276,7 @@ body{background-image:none!important;color:var(--cream)}
 /* normal: a little gloss */
 .card.t-n{--gl0:.22;--gl1:.5;--sh:.12;--sp:9s}
 .card.t-n.art{box-shadow:0 6px 16px -8px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.35)}
-/* ラメ加工: fine glitter + champagne edge */
+/* シルバー: fine glitter + champagne edge */
 .card.t-s{--gl0:.3;--gl1:.75;--sh:.22;--sp:6s;box-shadow:0 8px 18px -8px rgba(0,0,0,.6),0 0 0 1.5px #f3e3b6,0 0 14px -2px rgba(243,227,182,.45)!important}
 .card.t-s .glit{opacity:.75;mix-blend-mode:screen;
  background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 .7px,transparent 1.2px),radial-gradient(circle,rgba(255,236,190,.9) 0 .6px,transparent 1.1px),radial-gradient(circle,rgba(255,255,255,.8) 0 .5px,transparent 1px);
@@ -284,11 +284,11 @@ body{background-image:none!important;color:var(--cream)}
  -webkit-mask:radial-gradient(farthest-corner circle at var(--mx) var(--my),#000,rgba(0,0,0,.35) 70%);mask:radial-gradient(farthest-corner circle at var(--mx) var(--my),#000,rgba(0,0,0,.35) 70%)}
 .card.chr.t-s{box-shadow:0 8px 18px -8px rgba(0,0,0,.6),0 0 0 1.5px #dfe8ff,0 0 14px -2px rgba(190,205,255,.5)!important}
 @keyframes twinkle{0%,100%{opacity:.55}50%{opacity:.9}}
-/* 銀箔押し: silver foil edge + metallic sheen */
+/* ゴールド: silver foil edge + metallic sheen */
 .card.t-g{--gl0:.38;--gl1:.85;--sh:.3;--sp:5s;box-shadow:0 10px 22px -8px rgba(0,0,0,.65),0 0 18px -4px rgba(230,236,245,.55)!important}
 .card.t-g .ring{background:conic-gradient(from var(--ang),#f7f8fb,#9aa3b2,#ffffff,#c3cad6,#7e8796,#f7f8fb);animation:spin 9s linear infinite}
 .card.t-g .glit{opacity:.5;mix-blend-mode:screen;background:linear-gradient(115deg,transparent calc(var(--mx) - 22%),rgba(235,240,250,.55) var(--mx),transparent calc(var(--mx) + 22%))}
-/* 金・銀箔押し＋特殊加工: gold & silver edge, soft prism on light, gentle glitter */
+/* レインボー＋特殊加工: gold & silver edge, soft prism on light, gentle glitter */
 .card.t-x{--gl0:.42;--gl1:.9;--sh:.34;--sp:4.5s;box-shadow:0 12px 26px -8px rgba(0,0,0,.7),0 0 22px -3px rgba(240,210,140,.6)!important}
 .card.t-x .ring{padding:3.5px;background:conic-gradient(from var(--ang),#fff3cf,#d6b064,#f4f6fa,#a7aebb,#e9c97e,#fff8e4,#c2c9d4,#fff3cf);animation:spin 7s linear infinite}
 .card.t-x .glit{opacity:.55;mix-blend-mode:soft-light;
@@ -318,7 +318,7 @@ body{background-image:none!important;color:var(--cream)}
 .card.foil{box-shadow:0 6px 16px -8px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.35)}
 /* normal: beige frame */
 .card.t-n{--fw:3.2%;--fbg:linear-gradient(160deg,#ece3cf,#cdbf9f 45%,#e4dac3 70%,#c4b592)}
-/* ラメ加工: silver frame */
+/* シルバー: silver frame */
 .card.t-s{--fw:3.8%;--fbg:linear-gradient(135deg,#ffffff,#a8b0bc 22%,#f5f7fa 42%,#8a93a0 62%,#eceff4 80%,#99a1ad);--fsh:.85;--fln:rgba(60,66,80,.8);--fls:0 0 0 1px rgba(255,255,255,.35)}
 .card.t-s .fin::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%2359616e' stroke-width='4.2' stroke-linecap='round'%3E%3Cg transform='rotate%280 20 20%29'%3E%3Cpath d='M3 34V10Q3 3 10 3H34'/%3E%3Cpath d='M9 22V14Q9 9 14 9H22' stroke-width='1.3'/%3E%3Cpath d='M9 9l2.5 2.5' /%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23eef1f6' stroke-width='2.4' stroke-linecap='round'%3E%3Cg transform='rotate%280 20 20%29'%3E%3Cpath d='M3 34V10Q3 3 10 3H34'/%3E%3Cpath d='M9 22V14Q9 9 14 9H22' stroke-width='1.3'/%3E%3Cpath d='M9 9l2.5 2.5' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/17% auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%2359616e' stroke-width='4.2' stroke-linecap='round'%3E%3Cg transform='rotate%2890 20 20%29'%3E%3Cpath d='M3 34V10Q3 3 10 3H34'/%3E%3Cpath d='M9 22V14Q9 9 14 9H22' stroke-width='1.3'/%3E%3Cpath d='M9 9l2.5 2.5' /%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23eef1f6' stroke-width='2.4' stroke-linecap='round'%3E%3Cg transform='rotate%2890 20 20%29'%3E%3Cpath d='M3 34V10Q3 3 10 3H34'/%3E%3Cpath d='M9 22V14Q9 9 14 9H22' stroke-width='1.3'/%3E%3Cpath d='M9 9l2.5 2.5' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 100% 0/17% auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%2359616e' stroke-width='4.2' stroke-linecap='round'%3E%3Cg transform='rotate%28270 20 20%29'%3E%3Cpath d='M3 34V10Q3 3 10 3H34'/%3E%3Cpath d='M9 22V14Q9 9 14 9H22' stroke-width='1.3'/%3E%3Cpath d='M9 9l2.5 2.5' /%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23eef1f6' stroke-width='2.4' stroke-linecap='round'%3E%3Cg transform='rotate%28270 20 20%29'%3E%3Cpath d='M3 34V10Q3 3 10 3H34'/%3E%3Cpath d='M9 22V14Q9 9 14 9H22' stroke-width='1.3'/%3E%3Cpath d='M9 9l2.5 2.5' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 100%/17% auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%2359616e' stroke-width='4.2' stroke-linecap='round'%3E%3Cg transform='rotate%28180 20 20%29'%3E%3Cpath d='M3 34V10Q3 3 10 3H34'/%3E%3Cpath d='M9 22V14Q9 9 14 9H22' stroke-width='1.3'/%3E%3Cpath d='M9 9l2.5 2.5' /%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23eef1f6' stroke-width='2.4' stroke-linecap='round'%3E%3Cg transform='rotate%28180 20 20%29'%3E%3Cpath d='M3 34V10Q3 3 10 3H34'/%3E%3Cpath d='M9 22V14Q9 9 14 9H22' stroke-width='1.3'/%3E%3Cpath d='M9 9l2.5 2.5' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 100% 100%/17% auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M2 10H20M40 10H58' stroke='%2359616e' stroke-width='3.4'/%3E%3Cpath d='M2 10H20M40 10H58' stroke='%23eef1f6' stroke-width='1.8'/%3E%3Cpath d='M30 1L39 10L30 19L21 10Z' fill='%23eef1f6' stroke='%2359616e' stroke-width='1.4'/%3E%3Ccircle cx='30' cy='10' r='3' fill='%2359616e'/%3E%3C/svg%3E") 50% 0/34% auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M2 10H20M40 10H58' stroke='%2359616e' stroke-width='3.4'/%3E%3Cpath d='M2 10H20M40 10H58' stroke='%23eef1f6' stroke-width='1.8'/%3E%3Cpath d='M30 1L39 10L30 19L21 10Z' fill='%23eef1f6' stroke='%2359616e' stroke-width='1.4'/%3E%3Ccircle cx='30' cy='10' r='3' fill='%2359616e'/%3E%3C/svg%3E") 50% 100%/26% auto no-repeat}
 /* 銀箔・金銀箔: gold frame */
@@ -418,6 +418,41 @@ body{background-image:none!important;color:var(--cream)}
 .tear.godt img{filter:drop-shadow(0 0 22px rgba(255,215,120,.95)) drop-shadow(0 22px 26px rgba(0,0,0,.5))}
 .ent .big.zoomable,#tilt.zoomable{cursor:zoom-in}
 @media(prefers-reduced-motion:reduce){.tear .cuth{animation:none}}
+
+/* ===== v5: レインボー (x) ===== */
+.card.t-x{--fbg:conic-gradient(from var(--ang),#ff8fb8,#ffc27a,#fff08a,#9ff5a8,#8fe3ff,#a8a6ff,#e79bff,#ff8fb8);animation:rbglow 2.6s ease-in-out infinite!important}
+.card.t-x .frm{animation:spin 6s linear infinite}
+.card.t-x .fin::after{filter:saturate(0) brightness(1.55) drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.card.t-x .fin i{border:1.5px solid rgba(255,255,255,.95)!important;box-shadow:0 0 0 1px rgba(60,40,90,.7),inset 0 0 0 1px rgba(60,40,90,.5)!important}
+.card.t-x .glit{opacity:.75!important;background:radial-gradient(farthest-corner circle at var(--mx) var(--my),transparent 6%,rgba(255,150,200,.65) 22%,rgba(255,225,140,.65) 34%,rgba(150,240,190,.6) 46%,rgba(140,210,255,.6) 58%,rgba(200,160,255,.6) 70%,transparent 84%)!important}
+@keyframes rbglow{0%{box-shadow:0 12px 26px -8px rgba(0,0,0,.7),0 0 22px 0 rgba(255,140,190,.7)}25%{box-shadow:0 12px 26px -8px rgba(0,0,0,.7),0 0 30px 3px rgba(255,220,120,.75)}50%{box-shadow:0 12px 26px -8px rgba(0,0,0,.7),0 0 30px 3px rgba(130,230,180,.75)}75%{box-shadow:0 12px 26px -8px rgba(0,0,0,.7),0 0 30px 3px rgba(130,190,255,.75)}100%{box-shadow:0 12px 26px -8px rgba(0,0,0,.7),0 0 22px 0 rgba(255,140,190,.7)}}
+.slot.open.h-sx .aura{background:conic-gradient(from 0deg,#ff8fb8,#ffc27a,#fff08a,#9ff5a8,#8fe3ff,#a8a6ff,#e79bff,#ff8fb8)!important;border-radius:30%!important;filter:blur(16px)!important;animation:rbaura 3s linear infinite!important;opacity:.9!important}
+@keyframes rbaura{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.slot.charge.h-sx .aura{background:conic-gradient(from 0deg,#ff8fb8,#ffc27a,#fff08a,#9ff5a8,#8fe3ff,#a8a6ff,#e79bff,#ff8fb8)!important;border-radius:50%!important;filter:blur(14px)!important}
+.slot.h-sx .burst{background:repeating-conic-gradient(from 0deg,rgba(255,140,190,.85) 0 4deg,transparent 4deg 15deg,rgba(255,225,130,.85) 15deg 19deg,transparent 19deg 30deg,rgba(130,235,180,.85) 30deg 34deg,transparent 34deg 45deg,rgba(130,200,255,.85) 45deg 49deg,transparent 49deg 60deg)}
+.slot.h-sx .sparks i:nth-child(1){background:#ffb3cf;box-shadow:0 0 8px 2px #ffb3cf}
+.slot.h-sx .sparks i:nth-child(2){background:#ffd89a;box-shadow:0 0 8px 2px #ffd89a}
+.slot.h-sx .sparks i:nth-child(3){background:#fff3a0;box-shadow:0 0 8px 2px #fff3a0}
+.slot.h-sx .sparks i:nth-child(4){background:#b8f7c0;box-shadow:0 0 8px 2px #b8f7c0}
+.slot.h-sx .sparks i:nth-child(5){background:#a8e8ff;box-shadow:0 0 8px 2px #a8e8ff}
+.slot.h-sx .sparks i:nth-child(6){background:#c4c2ff;box-shadow:0 0 8px 2px #c4c2ff}
+.slot.h-sx .sparks i:nth-child(7){background:#ffb3cf;box-shadow:0 0 8px 2px #ffb3cf}
+.slot.h-sx .sparks i:nth-child(8){background:#ffd89a;box-shadow:0 0 8px 2px #ffd89a}
+.slot.h-sx .sparks i:nth-child(9){background:#fff3a0;box-shadow:0 0 8px 2px #fff3a0}
+.slot.h-sx .sparks i:nth-child(10){background:#b8f7c0;box-shadow:0 0 8px 2px #b8f7c0}
+.slot.h-sx .sparks i:nth-child(11){background:#a8e8ff;box-shadow:0 0 8px 2px #a8e8ff}
+.slot.h-sx .sparks i:nth-child(12){background:#c4c2ff;box-shadow:0 0 8px 2px #c4c2ff}
+
+.gflash.rb{background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,180,220,.3) 30%,rgba(180,230,255,.25) 55%,transparent 80%)}
+.g-sx{background:conic-gradient(#ff8fb8,#ffc27a,#fff08a,#9ff5a8,#8fe3ff,#a8a6ff,#ff8fb8)!important}
+.g-sg{background:linear-gradient(135deg,#fff3cf,#d6b064 50%,#f3d98f)!important}
+.g-sa,.g-sc{background:linear-gradient(135deg,#fff,#a8b0bc 50%,#eceff4)!important}
+.godban{background:linear-gradient(90deg,#ff8fb8,#ffc27a,#fff08a,#9ff5a8,#8fe3ff,#a8a6ff,#e79bff,#ff8fb8)!important;background-size:200% 100%!important;-webkit-background-clip:text!important;background-clip:text!important}
+@media(prefers-reduced-motion:reduce){.card.t-x,.card.t-x .frm,.slot.open.h-sx .aura{animation:none!important}}
+
+.slot.open.h-sx .aura{inset:-24px -22px!important;border-radius:22px!important;filter:blur(13px)!important;transform:none!important;
+ background:conic-gradient(from var(--ang),#ff8fb8,#ffc27a,#fff08a,#9ff5a8,#8fe3ff,#a8a6ff,#e79bff,#ff8fb8)!important;animation:spin 3s linear infinite!important}
+.slot.charge.h-sx .aura{inset:-18px!important;border-radius:22px!important}
 </style>
 </head>
 <body>
@@ -1118,7 +1153,7 @@ const EL={pyro:['炎','var(--pyro)'],hydro:['水','var(--hydro)'],anemo:['風','
 const CAT={weapon:['武器','#6f7b8c'],artifact:['聖遺物','#a05cc8'],tech:['特技','#c0703a'],food:['料理','#e3872d'],ally:['仲間','#3e9e63'],item:['道具','#2f9aa8'],place:['場所','#8c6a3e'],secret:['秘伝','#c43c56'],reso:['元素共鳴','#4a74d4'],event:['イベント','#3f63b5'],talent:['天賦','#c79a2c']};
 const PACK_ELS=['pyro','hydro','anemo','electro','dendro','cryo','geo'];
 const RATE={an:.50,cn:.30,as:.10,cs:.05,cg:.03,cx:.02,god:.0005,pity:30};
-const VN={n:'ノーマル',s:'ラメ加工',g:'銀箔押し',x:'金・銀箔押し'};
+const VN={n:'ノーマル',s:'シルバー',g:'ゴールド',x:'レインボー'};
 const COST={ten:150,el:100,ticket:40};
 const PACKIMG=document.getElementById('packsrc').getAttribute('src');
 const G={
@@ -1896,7 +1931,7 @@ function renderGacha(){if(!PACKS.some(x=>x[0]===S.pack))S.pack='all';const p=S.p
   $('packinfo').innerHTML=p==='all'?'すべてのカードが同じくらい出ます':`<b>${REG[p].n}</b>ゆかりのキャラ・敵・場所・仲間・装備が出やすいパック（それ以外のカードも出ます）`;
   const u=uniq();$('prog').innerHTML=`図鑑 <b>${u}</b> / ${ALLKEYS.length} <i><b style="width:${(u/ALLKEYS.length*100).toFixed(1)}%"></b></i> 開封 <b>${S.packs}</b> パック`;
   const left=Math.max(1,RATE.pity-(S.pity||0));const row=(cls,n,v)=>`<li><i class="gem ${cls}"></i><span>${n}</span><b>${v}</b></li>`;
-  $('rates').innerHTML=`<h3>封入率 <small>（5枚すべて同じ確率）</small></h3><ul>${row('g-n','アクション・ノーマル','50%')+row('g-c','キャラ・ノーマル','30%')+row('g-sa','アクション・ラメ加工','10%')+row('g-sc','キャラ・ラメ加工','5%')+row('g-sg','キャラ・銀箔押し','3%')+row('g-sx','キャラ・金・銀箔押し','2%')}</ul><p class="pity">あと <b>${left}</b> パックで銀箔押し以上が確定</p>`;
+  $('rates').innerHTML=`<h3>封入率 <small>（5枚すべて同じ確率）</small></h3><ul>${row('g-n','アクション・ノーマル','50%')+row('g-c','キャラ・ノーマル','30%')+row('g-sa','アクション・シルバー','10%')+row('g-sc','キャラ・シルバー','5%')+row('g-sg','キャラ・ゴールド','3%')+row('g-sx','キャラ・レインボー','2%')}</ul><p class="pity">あと <b>${left}</b> パックでゴールド以上が確定</p>`;
 }
 function renderPt(){}
 $('packsel').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b||busy)return;S.pack=b.dataset.pk;save();renderGacha()});
@@ -1937,11 +1972,11 @@ function showFive(res,news){const quick=false;
 const allOpen=()=>!document.querySelector('.five .slot:not(.open)');
 function flipSlot(s,res,cb){const k=res.cards[+s.dataset.i],t=tier(k),gold=t==='sg'||t==='sx';
   const reveal=()=>{s.classList.remove('charge');s.classList.add('open');s.setAttribute('aria-label',cardOf(k).n);snd(({n:'flip',c:'c',sa:'sa',sc:'sa',sg:'sx',sx:'sx'})[t]);
-    if(gold){s.insertAdjacentHTML('beforeend','<span class="burst"></span><span class="sparks">'+'<i></i>'.repeat(12)+'</span>');const f=document.createElement('div');f.className='gflash';document.body.appendChild(f);setTimeout(()=>f.remove(),900);setTimeout(()=>s.querySelectorAll('.burst,.sparks').forEach(x=>x.remove()),1600)}
+    if(gold){s.insertAdjacentHTML('beforeend','<span class="burst"></span><span class="sparks">'+'<i></i>'.repeat(12)+'</span>');const f=document.createElement('div');f.className='gflash'+(t==='sx'?' rb':'');document.body.appendChild(f);setTimeout(()=>f.remove(),900);setTimeout(()=>s.querySelectorAll('.burst,.sparks').forEach(x=>x.remove()),1600)}
     cb&&cb()};
   if(gold&&!RM.matches){s.classList.add('charge');snd('c');setTimeout(reveal,700)}else reveal()}
 function finish(res,news){const n=news.filter(Boolean).length,gain=res.cards.reduce((a,k,i)=>a+(news[i]?0:({n:1,c:2,sa:5,sc:5})[tier(k)]),0)+2;
-  $('rmeta').textContent=`新しいカード ${n}枚`;$('rh').textContent=res.god?'全部金・銀箔押し！　カードを押すと大きく見られます':'カードを押すと大きく見られます';if(0)$('rh').textContent=res.god?'5枚すべてメッキのキャラカード！':'開封結果';
+  $('rmeta').textContent=`新しいカード ${n}枚`;$('rh').textContent=res.god?'全部レインボー！　カードを押すと大きく見られます':'カードを押すと大きく見られます';if(0)$('rh').textContent=res.god?'5枚すべてメッキのキャラカード！':'開封結果';
   $('dlgdock').innerHTML=doneBtns();$('again').focus()}
 const doneBtns=()=>`<button type="button" class="main" id="again">もう1パック</button><button type="button" class="sub" id="tozukan">図鑑を見る</button>`;
 $('dlgdock').addEventListener('click',e=>{if(e.target.closest('#again')){doOpen(false,true)}if(e.target.closest('#tozukan')){closeDlg();go('zukan')}});
@@ -1957,11 +1992,11 @@ $('packbtn').addEventListener('click',()=>doOpen(false));
 
 let Z={t:'c',v:'all',f:'all',show:'own',q:''};
 function renderZukan(){
-  const st=[['キャラ ノーマル',ownAll('c','n'),CH.length],['キャラ ラメ加工',ownAll('c','s'),CH.length],['キャラ 銀箔押し',ownAll('c','g'),CH.length],['キャラ 金・銀箔押し',ownAll('c','x'),CH.length],['アクション ノーマル',ownAll('a','n'),AC.length],['アクション ラメ加工',ownAll('a','s'),AC.length],['合計',uniq(),ALLKEYS.length]];
+  const st=[['キャラ ノーマル',ownAll('c','n'),CH.length],['キャラ シルバー',ownAll('c','s'),CH.length],['キャラ ゴールド',ownAll('c','g'),CH.length],['キャラ レインボー',ownAll('c','x'),CH.length],['アクション ノーマル',ownAll('a','n'),AC.length],['アクション シルバー',ownAll('a','s'),AC.length],['合計',uniq(),ALLKEYS.length]];
   $('zstats').innerHTML=st.map(([n,a,b])=>`<div class="st"><span>${n}</span><b>${a}</b> / ${b}<i><u style="width:${(a/b*100).toFixed(1)}%"></u></i></div>`).join('');
   const chip=(id,l,on)=>`<button type="button" class="chip" data-k="${id}" aria-pressed="${on}">${l}</button>`;
   $('zt').innerHTML=chip('t:c','キャラ',Z.t==='c')+chip('t:a','アクション',Z.t==='a');
-  $('zv').innerHTML=chip('show:own','持っている',Z.show==='own')+chip('show:all','全部',Z.show==='all')+' '+chip('v:all','すべての加工',Z.v==='all')+chip('v:n','ノーマル',Z.v==='n')+chip('v:s','ラメ加工',Z.v==='s')+(Z.t==='c'?chip('v:g','銀箔押し',Z.v==='g')+chip('v:x','金・銀箔押し',Z.v==='x'):'');
+  $('zv').innerHTML=chip('show:own','持っている',Z.show==='own')+chip('show:all','全部',Z.show==='all')+' '+chip('v:all','すべての加工',Z.v==='all')+chip('v:n','ノーマル',Z.v==='n')+chip('v:s','シルバー',Z.v==='s')+(Z.t==='c'?chip('v:g','ゴールド',Z.v==='g')+chip('v:x','レインボー',Z.v==='x'):'');
   const fs=Z.t==='c'?Object.keys(EL).map(e=>[e,EL[e][0]]):Object.keys(CAT).map(k=>[k,CAT[k][0]]);
   $('zf').innerHTML=chip('f:all','すべて',Z.f==='all')+fs.map(([k,l])=>chip('f:'+k,l,Z.f===k)).join('');
   const list=Z.t==='c'?CH:AC,q=Z.q.trim().toLowerCase(),vs=Z.v==='all'?(Z.t==='c'?['n','s','g','x']:['n','s']):[Z.v];
